@@ -1,0 +1,15 @@
+# BDA400 A05 | Ambrin Alvi | macd.R
+macd <- function(data, short_period, long_period, signal_period) {
+  validate_series(data)
+  validate_period(short_period, "short_period")
+  validate_period(long_period, "long_period")
+  validate_period(signal_period, "signal_period")
+  if (short_period >= long_period) stop("short_period must be smaller than long_period")
+  short_ema <- ema(data, short_period)
+  long_ema <- ema(data, long_period)
+  macd_line <- short_ema - long_ema
+  signal_line <- ema(macd_line, signal_period)
+  histogram <- macd_line - signal_line
+  result <- list(macd_line = macd_line, signal_line = signal_line, histogram = histogram)
+  return(result)
+}
